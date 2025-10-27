@@ -1,0 +1,161 @@
+ --- আগের সব স্টাইল এখানে থাকবে --- 
+ ... (আপনার আগের সব CSS) ... 
+
+ লোগো ইমেজের জন্য নতুন স্টাইল 
+.logo .header-logo-img {
+    height 60px;  লোগোর উচ্চতা ঠিক করুন 
+    width auto;
+    object-fit contain;
+}
+
+ ডেমো লোগো প্লেসহোল্ডার হাইড করুন (যদি কোথাও থেকে যায়) 
+.logo-placeholder {
+    display none;
+}
+
+ যদি টেক্সট লোগো থাকে, সেটিও হাইড করুন 
+.logo h1 {
+    display none;  আপনি যদি লোগো ইমেজের পাশে টেক্সটও চান, তবে এটি রিমুভ করুন 
+}
+
+
+ --- অ্যাডমিন প্যানেলের জন্য নতুন স্টাইল --- 
+
+ লোডার অ্যানিমেশন 
+.loader {
+    width 20px;
+    height 20px;
+    border 3px solid #f3f3f3;
+    border-top 3px solid #2c5f2d;
+    border-radius 50%;
+    animation spin 1s linear infinite;
+    display inline-block;
+    margin-left 10px;
+    vertical-align middle;
+}
+@keyframes spin {
+    0% { transform rotate(0deg); }
+    100% { transform rotate(360deg); }
+}
+
+ আইটেম লিস্ট (ড্যাশবোর্ড) 
+.item-list {
+    max-height 300px;
+    overflow-y auto;
+    border 1px solid #eee;
+    padding 10px;
+}
+.list-item {
+    display flex;
+    justify-content space-between;
+    align-items center;
+    padding 10px;
+    border-bottom 1px solid #f1f1f1;
+}
+.list-itemlast-child {
+    border-bottom none;
+}
+.list-item img {
+    border-radius 4px;
+    margin-right 10px;
+    object-fit cover;
+    width 50px;  ফিক্সড প্রস্থ 
+}
+.list-item span {
+    flex 1;
+}
+.delete-btn {
+    background #ffeded;
+    color #c00;
+    border 1px solid #ffc8c8;
+    padding 5px 10px;
+    border-radius 4px;
+    cursor pointer;
+}
+.delete-btnhover {
+    background #c00;
+    color white;
+}
+
+ গ্লোবাল অ্যালার্ট বক্স (ড্যাশবোর্ড) 
+.alert {
+    position fixed;
+    top 20px;
+    left 50%;
+    transform translateX(-50%);
+    padding 15px 25px;
+    border-radius 8px;
+    color white;
+    font-size 16px;
+    z-index 9999;
+    box-shadow 0 5px 15px rgba(0,0,0,0.2);
+}
+.alert.success {
+    background-color #2c5f2d;  Green 
+}
+.alert.error {
+    background-color #c00;  Red 
+}
+
+
+ --- হিরো স্লাইডারের ছবির জন্য আপডেটেড স্টাইল --- 
+.slide {
+    width 100%;  ডাইনামিক স্লাইডের জন্য এটি সহজ 
+    height 100%;
+    background-size cover;
+    background-position center;
+    display flex;
+    align-items center;
+    justify-content center;
+    color white;
+    text-align center;
+    padding 20px;
+    flex-shrink 0;  স্লাইড যেন সঙ্কুচিত না হয় 
+}
+
+ স্লাইডার কন্টেইনার (ফ্লেক্সবক্স ব্যবহার) 
+.hero-slider {
+    height 500px;
+    overflow hidden;
+    position relative;
+    margin-top 20px;
+}
+.slider-container {
+    display flex;
+    height 100%;
+     width এখন JS দিয়ে সেট করা হবে 
+    animation slide 16s infinite;  এই অ্যানিমেশনটি এখন JS এর সাথে কাজ করবে 
+}
+
+ অ্যানিমেশন কীফ্রেম (এটি এখন স্লাইড সংখ্যার উপর নির্ভরশীল) 
+ দ্রষ্টব্য আপনার আগের কীফ্রেম ৪টি স্লাইডের জন্য ছিল। 
+যদি স্লাইড সংখ্যা পরিবর্তনশীল হয়, তবে CSS অ্যানিমেশনের বদলে JS-ভিত্তিক স্লাইডার (যেমন Swiper.js) ব্যবহার করা ভালো।
+আপাতত, আগের অ্যানিমেশনটি রাখছি, যা ফ্লেক্সবক্সের সাথে কাজ করবে। 
+@keyframes slide {
+    0% { transform translateX(0%); }
+    20% { transform translateX(0%); }
+    25% { transform translateX(-100%); }  প্রতিটি স্লাইড ১০০% চওড়া 
+    45% { transform translateX(-100%); }
+    50% { transform translateX(-200%); }
+    70% { transform translateX(-200%); }
+    75% { transform translateX(-300%); }
+    95% { transform translateX(-300%); }
+    100% { transform translateX(0%); }
+}
+
+ প্রোডাক্ট কার্ডের ছবির স্টাইল আপডেট ( contain ব্যবহার) 
+.product-image {
+    height 200px;
+    background-color #fff;  সাদা ব্যাকগ্রাউন্ড 
+    background-size contain;  ছবি যেন কেটে না যায় 
+    background-repeat no-repeat;
+    background-position center;
+    display flex;
+    align-items center;
+    justify-content center;
+    font-size 50px;
+}
+
+
+ --- রেসপনসিভ ডিজাইন --- 
+ ... (আপনার আগের রেসপনসিভ কোড) ... 

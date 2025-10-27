@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন লগইন - আশু এন্টারপ্রাইজ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="admin-login-container">
+        <div class="admin-login-box">
+             <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <img src="logo.png" alt="লোগো" class="header-logo-img">
+            </div>
+            <h2>অ্যাডমিন প্যানেল লগইন</h2>
+            
+            <form id="admin-login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label for="email">ইমেইল</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                 <div class="form-group" style="text-align: left;">
+                    <label for="password">পাসওয়ার্ড</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <p id="login-error-msg" style="color: red; display: none; margin-bottom: 15px;"></p>
+                <button type="submit" class="submit-btn" style="width: 100%;">লগইন করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

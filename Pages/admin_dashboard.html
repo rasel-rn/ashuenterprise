@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন ড্যাশবোর্ড - আশু এন্টারপ্রাইজ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="background-color: #f1f1f1; display: none;"> <div id="alert-box" class="alert" style="display: none;"></div>
+
+    <div class="admin-wrapper">
+        <aside class="admin-sidebar">
+            <h2>অ্যাডমিন প্যানেল</h2>
+            <ul>
+                <li><a href="admin_dashboard.html">ড্যাশবোর্ড</a></li>
+                <li><a href="Ashu.html" target="_blank">সাইট দেখুন</a></li>
+                <li><a href="#" id="admin-logout-btn" style="color: #ffbaba;">লগ আউট</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-main-content">
+            <h2>ড্যাশবোর্ড</h2>
+            
+            <div class="admin-card">
+                <h3>সাইট সেটিংস (লোগো, ক্যাটালগ, যোগাযোগের তথ্য)</h3>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="logo">কোম্পানির লোগো (নতুন আপলোড করতে)</label>
+                        <input type="file" id="logo" name="logo" accept="image/*">
+                        <div id="current-logo" style="margin-top: 10px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="catalog">ক্যাটালগ (PDF) (নতুন আপলোড করতে)</label>
+                        <input type="file" id="catalog" name="catalog" accept=".pdf">
+                        <div id="current-catalog" style="margin-top: 10px;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">ঠিকানা</label>
+                        <input type="text" id="address" name="address" placeholder="মাঝিপাড়া, ভূলতা, রূপগঞ্জ, নারায়নগঞ্জ">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">ফোন নম্বর</label>
+                        <input type="text" id="phone" name="phone" placeholder="+৮৮০ ১৮৯৬-১৭১৪১৪">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ইমেইল</label>
+                        <input type="email" id="email" name="email" placeholder="info@ashuenterprise.com">
+                    </div>
+                     <div class="form-group">
+                        <label for="about">'আমাদের সম্পর্কে' পেজের বিবরণ</label>
+                        <textarea id="about" name="about" placeholder="আশু এন্টারপ্রাইজ একটি স্বনামধন্য..." rows="5"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">সেটিংস সেভ করুন</button>
+                    <span id="settings-loader" class="loader" style="display: none;"></span>
+                </form>
+            </div>
+            
+            <div class="admin-card">
+                <h3>হিরো স্লাইডার (হোম পেজ)</h3>
+                <form id="hero-form">
+                    <div class="form-group">
+                        <label for="title">শিরোনাম</label>
+                        <input type="text" id="title" name="title" placeholder="যেমন: মশার কয়েল" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="description">সংক্ষিপ্ত বিবরণ</label>
+                        <textarea id="description" name="description" placeholder="প্রিমিয়াম কোয়ালিটির মশার কয়েল..." required></textarea>
+                    </div>
+                     <div class="form-group">
+                        <label for="image">স্লাইডার ইমেজ (ছবি দিন, ভিডিও নয়)</label>
+                        <input type="file" id="image" name="image" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="submit-btn">স্লাইড সেভ করুন</button>
+                    <span id="hero-loader" class="loader" style="display: none;"></span>
+                </form>
+                <hr style="margin: 20px 0;">
+                <h4>বিদ্যমান স্লাইড তালিকা</h4>
+                <div id="hero-list" class="item-list">লোডিং...</div>
+            </div>
+
+            <div class="admin-card">
+                <h3>পণ্য ব্যবস্থাপনা (যোগ/ডিলিট)</h3>
+                <form id="product-form">
+                    <div class="form-group">
+                        <label for="prod-name">পণ্যের নাম</label>
+                        <input type="text" id="prod-name" name="prod-name" placeholder="যেমন: মশার কয়েল" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="prod-desc">সংক্ষিপ্ত বিবরণ</label>
+                        <textarea id="prod-desc" name="prod-desc" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ লিখুন" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-variants">ভ্যারিয়েন্ট (কমা দিয়ে আলাদা করুন)</label>
+                        <input type="text" id="prod-variants" name="prod-variants" placeholder="যেমন: ১০টি প্যাক, ২০টি প্যাক, লেমন সেন্ট">
+                    </div>
+                     <div class="form-group">
+                        <label for="prod-image">পণ্যের ছবি</label>
+                        <input type="file" id="prod-image" name="prod-image" accept="image/*">
+                    </div>
+                    <button type="submit" class="submit-btn">পণ্য সেভ করুন</button>
+                    <span id="product-loader" class="loader" style="display: none;"></span>
+                </form>
+                <hr style="margin: 20px 0;">
+                <h4>বিদ্যমান পণ্য তালিকা</h4>
+                <div id="product-list" class="item-list">লোডিং...</div>
+            </div>
+
+            <div class="admin-card">
+                <h3>ক্যারিয়ার ব্যবস্থাপনা (জব পোস্ট)</h3>
+                <form id="career-form">
+                    <div class="form-group">
+                        <label for="job-title">পদের নাম</label>
+                        <input type="text" id="job-title" name="job-title" placeholder="যেমন: সেলস এক্সিকিউটিভ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-location">লোকেশন</label>
+                        <input type="text" id="job-location" name="job-location" placeholder="যেমন: ঢাকা" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="job-desc">বিবরণ</label>
+                        <textarea id="job-desc" name="job-desc" placeholder="চাকরির বিবরণ লিখুন" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-qual">যোগ্যতা</label>
+                        <input type="text" id="job-qual" name="job-qual" placeholder="যেমন: ন্যূনতম স্নাতক পাস।">
+                    </div>
+                    <button type="submit" class="submit-btn">জব পোস্ট করুন</button>
+                    <span id="career-loader" class="loader" style="display: none;"></span>
+                </form>
+                <hr style="margin: 20px 0;">
+                <h4>বিদ্যমান জব পোস্ট</h4>
+                <div id="career-list" class="item-list">লোডিং...</div>
+            </div>
+
+        </main>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/admin-panel.js"></script>
+
+</body>
+</html>
